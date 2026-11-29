@@ -1,0 +1,17 @@
+工作目录  /Users/xuan/Documents/Codex/2026-11-07/files-mentioned-by-the-user-2609/week04-pr10-review
+开始时间  2026-11-29T21:17:18.688991+08:00
+解释器  /Users/xuan/miniforge3/bin/python
+Python  3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:32:16) [Clang 20.1.8 ]
+命令  python -m tools.verify_full_sst2_evidence --evidence records/week04/20261129
+
+[stdout]
+control ft 89.53% ± 1.28 pp
+control lora 89.22% ± 0.41 pp
+full ft 93.85% ± 0.24 pp
+full lora 93.73% ± 0.35 pp
+已复算 12 次运行及 36 份逐轮预测，核对历史权重回读记录
+
+[stderr]
+
+退出状态  0
+检查结果  通过

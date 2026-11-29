@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+2026-11-29 已验收 RTX 4090 的全量 SST-2 训练规模对照。在全部 67,349 条训练样本和 872 条验证样本上各训练 3 轮，三个种子的平均验证准确率为 FT **93.85% ± 0.24**、LoRA **93.73% ± 0.35**，± 后为样本标准差，单位是百分点。包含 512 条同卡基线在内的 12 次运行均有逐轮预测、最佳权重回读和可复算记录。[第四周全量结果和三人核对材料](records/week04/20261129/README.md)
+
 正式训练已完成。2026-11-22 在单张 V100 上完成原始标签与固定翻转 51 条训练标签两种条件，每种条件均有 FT 和 LoRA 的三个种子，共 12 次真实 RoBERTa-base／SST-2 运行。每次使用 512 条训练、872 条完整验证、3 轮。原始标签的验证准确率为 FT 89.14% ± 0.88 个百分点，LoRA 89.72% ± 0.58 个百分点（均值 ± 样本标准差）。
 
 2026-11-28 已补齐并复算三位成员的逐轮证据，表格、图、论文对照及下周分工见 [第四周实验验收](docs/week04/实验收尾_中文.md)。较早的合成检查见 [第三周结果与三人交接](docs/week03/README_本周结果_中文.md)。
@@ -29,6 +31,13 @@
 选择复现论文 Table 2 中的 RoBERTa-base／SST-2，并按附录 Table 9 对照训练设置。课程允许声明后的缩小规模，要求至少三个种子、一项扩展、英文最终报告、展示和持续 Git 周更。正式实跑使用 [项目训练提交 7fcffbb6](https://github.com/sushi132412312/miae01-paper-replication/tree/7fcffbb6aa7170a93692abf8a40417ee56f56722)。包括训练、数据、模型与评估的源文件校验值见 [部署清单](records/week03/seed42_20261122/deployment_manifest.json)，固定模型和数据 revision 见各次 `config.json`。
 
 ## 复算和复跑
+
+用标准库复算 RTX 4090 的同卡训练规模对照。在匹配 CUDA 12.6 的 RTX 4090 复跑时，沿用下方的依赖安装步骤，使用 Python 3.10.16。实测同卡基线及全量 3 轮共约 3 小时。[全量配置、硬件和命令](docs/全量SST2实验_中文.md)
+
+~~~bash
+python -m tools.verify_full_sst2_evidence --evidence records/week04/20261129
+python -m tools.run_full_sst2 --output local_runs/sst2_full --cache-dir cache --hours 4
+~~~
 
 先在仓库根目录用 Python 3.10 或更新版本复算 12 次真实运行。汇总报告和制图数据位于 [records/week04/20261128](records/week04/20261128)。
 

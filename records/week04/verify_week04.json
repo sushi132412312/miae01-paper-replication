@@ -1,0 +1,356 @@
+{
+  "reviewer": "林树辉 2260031586",
+  "date": "2026-11-29",
+  "validation_size": 872,
+  "problems": [],
+  "runs": {
+    "samples_512|clean_ft_seed42": {
+      "method": "ft",
+      "seed": 42,
+      "best_epoch": 3,
+      "correct": 768,
+      "percent": 88.07339449541284,
+      "epochs": [
+        [
+          1,
+          580
+        ],
+        [
+          2,
+          754
+        ],
+        [
+          3,
+          768
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_512|clean_ft_seed43": {
+      "method": "ft",
+      "seed": 43,
+      "best_epoch": 3,
+      "correct": 789,
+      "percent": 90.48165137614679,
+      "epochs": [
+        [
+          1,
+          637
+        ],
+        [
+          2,
+          785
+        ],
+        [
+          3,
+          789
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_512|clean_ft_seed44": {
+      "method": "ft",
+      "seed": 44,
+      "best_epoch": 3,
+      "correct": 785,
+      "percent": 90.0229357798165,
+      "epochs": [
+        [
+          1,
+          736
+        ],
+        [
+          2,
+          769
+        ],
+        [
+          3,
+          785
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_512|clean_lora_seed42": {
+      "method": "lora",
+      "seed": 42,
+      "best_epoch": 3,
+      "correct": 777,
+      "percent": 89.10550458715596,
+      "epochs": [
+        [
+          1,
+          590
+        ],
+        [
+          2,
+          772
+        ],
+        [
+          3,
+          777
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_512|clean_lora_seed43": {
+      "method": "lora",
+      "seed": 43,
+      "best_epoch": 3,
+      "correct": 775,
+      "percent": 88.87614678899082,
+      "epochs": [
+        [
+          1,
+          450
+        ],
+        [
+          2,
+          771
+        ],
+        [
+          3,
+          775
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_512|clean_lora_seed44": {
+      "method": "lora",
+      "seed": 44,
+      "best_epoch": 3,
+      "correct": 782,
+      "percent": 89.6788990825688,
+      "epochs": [
+        [
+          1,
+          457
+        ],
+        [
+          2,
+          773
+        ],
+        [
+          3,
+          782
+        ]
+      ],
+      "train_selection_sha256": "917106a87d0c296c325041fe2f9a650ff5112b15c5a299433198b40a02ba4119",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_ft_seed42": {
+      "method": "ft",
+      "seed": 42,
+      "best_epoch": 2,
+      "correct": 819,
+      "percent": 93.92201834862385,
+      "epochs": [
+        [
+          1,
+          817
+        ],
+        [
+          2,
+          819
+        ],
+        [
+          3,
+          817
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_ft_seed43": {
+      "method": "ft",
+      "seed": 43,
+      "best_epoch": 3,
+      "correct": 820,
+      "percent": 94.03669724770643,
+      "epochs": [
+        [
+          1,
+          796
+        ],
+        [
+          2,
+          818
+        ],
+        [
+          3,
+          820
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_ft_seed44": {
+      "method": "ft",
+      "seed": 44,
+      "best_epoch": 2,
+      "correct": 816,
+      "percent": 93.57798165137615,
+      "epochs": [
+        [
+          1,
+          814
+        ],
+        [
+          2,
+          816
+        ],
+        [
+          3,
+          814
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_lora_seed42": {
+      "method": "lora",
+      "seed": 42,
+      "best_epoch": 2,
+      "correct": 814,
+      "percent": 93.34862385321101,
+      "epochs": [
+        [
+          1,
+          809
+        ],
+        [
+          2,
+          814
+        ],
+        [
+          3,
+          812
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_lora_seed43": {
+      "method": "lora",
+      "seed": 43,
+      "best_epoch": 3,
+      "correct": 818,
+      "percent": 93.80733944954129,
+      "epochs": [
+        [
+          1,
+          805
+        ],
+        [
+          2,
+          812
+        ],
+        [
+          3,
+          818
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    },
+    "samples_67349|clean_lora_seed44": {
+      "method": "lora",
+      "seed": 44,
+      "best_epoch": 3,
+      "correct": 820,
+      "percent": 94.03669724770643,
+      "epochs": [
+        [
+          1,
+          817
+        ],
+        [
+          2,
+          814
+        ],
+        [
+          3,
+          820
+        ]
+      ],
+      "train_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+      "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172"
+    }
+  },
+  "summary": {
+    "groups": {
+      "samples_512|ft": {
+        "mean": 89.52599388379204,
+        "sample_sd": 1.2787254345319354,
+        "paired_lora_minus_ft_mean": -0.3058103975535147
+      },
+      "samples_512|lora": {
+        "mean": 89.22018348623853,
+        "sample_sd": 0.41348065085596164,
+        "paired_lora_minus_ft_mean": -0.3058103975535147
+      },
+      "samples_67349|ft": {
+        "mean": 93.84556574923548,
+        "sample_sd": 0.23872316507639227,
+        "paired_lora_minus_ft_mean": -0.11467889908256741
+      },
+      "samples_67349|lora": {
+        "mean": 93.73088685015291,
+        "sample_sd": 0.35034982377338525,
+        "paired_lora_minus_ft_mean": -0.11467889908256741
+      }
+    },
+    "vs_accepted_results": {
+      "ft": {
+        "recomputed_mean": 93.84556574923548,
+        "recorded_mean": 93.84556574923548,
+        "recomputed_sd": 0.23872316507639227,
+        "recorded_sd": 0.23872316507639227,
+        "match": true,
+        "control_recomputed_mean": 89.52599388379204,
+        "control_recorded_mean": 89.52599388379204,
+        "control_match": true
+      },
+      "lora": {
+        "recomputed_mean": 93.73088685015291,
+        "recorded_mean": 93.73088685015291,
+        "recomputed_sd": 0.35034982377338525,
+        "recorded_sd": 0.35034982377338525,
+        "match": true,
+        "control_recomputed_mean": 89.22018348623853,
+        "control_recorded_mean": 89.22018348623853,
+        "control_match": true
+      }
+    },
+    "full_minus_control_recorded": {
+      "ft": {
+        "by_seed_pp": {
+          "42": 5.848623853211009,
+          "43": 3.555045871559642,
+          "44": 3.555045871559642
+        },
+        "mean_pp": 4.319571865443431,
+        "sample_sd_pp": 1.3241978651138155
+      },
+      "lora": {
+        "by_seed_pp": {
+          "42": 4.2431192660550465,
+          "43": 4.931192660550465,
+          "44": 4.357798165137623
+        },
+        "mean_pp": 4.510703363914378,
+        "sample_sd_pp": 0.368641084135818
+      }
+    }
+  },
+  "consistent": {
+    "epoch_recount_matches": true,
+    "full_means_match": true,
+    "control_means_match": true,
+    "all_875_runs_have_872": true
+  }
+}

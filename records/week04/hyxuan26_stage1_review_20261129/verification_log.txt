@@ -1,0 +1,5 @@
+control ft 89.53% ± 1.28 pp
+control lora 89.22% ± 0.41 pp
+full ft 93.85% ± 0.24 pp
+full lora 93.73% ± 0.35 pp
+已复算 12 次运行及 36 份逐轮预测，核对历史权重回读记录

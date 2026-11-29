@@ -1,0 +1,52 @@
+{
+  "rule": "best_validation_accuracy_earliest_epoch",
+  "best_epoch": 2,
+  "best_checkpoint": "epoch-2-step-16838",
+  "weights": {
+    "filename": "best.safetensors",
+    "bytes": 498612792,
+    "sha256": "73f5578bf6f309284217dc95ba5ef414c99f0d13e35e9fe59d9b1627b4b8fcdd",
+    "tensor_count": 201
+  },
+  "epochs": [
+    {
+      "run_id": "clean_ft_seed42",
+      "method": "ft",
+      "seed": 42,
+      "checkpoint": "epoch-1-step-8419",
+      "count": 872,
+      "correct": 817,
+      "accuracy": 0.9369266055045872,
+      "accuracy_percent": 93.69266055045871,
+      "epoch": 1,
+      "updates": 8419,
+      "predictions": "epochs/001/predictions.csv"
+    },
+    {
+      "run_id": "clean_ft_seed42",
+      "method": "ft",
+      "seed": 42,
+      "checkpoint": "epoch-2-step-16838",
+      "count": 872,
+      "correct": 819,
+      "accuracy": 0.9392201834862385,
+      "accuracy_percent": 93.92201834862385,
+      "epoch": 2,
+      "updates": 16838,
+      "predictions": "epochs/002/predictions.csv"
+    },
+    {
+      "run_id": "clean_ft_seed42",
+      "method": "ft",
+      "seed": 42,
+      "checkpoint": "epoch-3-step-25257",
+      "count": 872,
+      "correct": 817,
+      "accuracy": 0.9369266055045872,
+      "accuracy_percent": 93.69266055045871,
+      "epoch": 3,
+      "updates": 25257,
+      "predictions": "epochs/003/predictions.csv"
+    }
+  ]
+}

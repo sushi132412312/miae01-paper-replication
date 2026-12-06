@@ -1,0 +1,14 @@
+{
+  "run_id": "clean_ft_seed42",
+  "method": "ft",
+  "seed": 42,
+  "checkpoint": "epoch-11-step-92609",
+  "count": 872,
+  "correct": 820,
+  "accuracy": 0.9403669724770642,
+  "accuracy_percent": 94.03669724770643,
+  "best_epoch": 11,
+  "device": "cuda",
+  "verified_weights_sha256": "a84493f700ec811d2cfa17bc50887c3c349d54abf25b6e1848218b2584fdfd04",
+  "all_predictions_match": true
+}

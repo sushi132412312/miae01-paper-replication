@@ -1,0 +1,14 @@
+{
+  "run_id": "clean_lora_seed43",
+  "method": "lora",
+  "seed": 43,
+  "checkpoint": "epoch-10-step-84190",
+  "count": 872,
+  "correct": 827,
+  "accuracy": 0.948394495412844,
+  "accuracy_percent": 94.83944954128441,
+  "best_epoch": 10,
+  "device": "cuda",
+  "verified_weights_sha256": "370f15f52a0c1cd04c4a039e51530274679e0bf142a1b6658f10232fa7bd4e81",
+  "all_predictions_match": true
+}

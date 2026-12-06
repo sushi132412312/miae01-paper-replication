@@ -1,0 +1,111 @@
+{
+  "training_code_commit": "d235e6698e08a43ff8c7e84217938275984e5216",
+  "executed_source_sha256": {
+    "src/__init__.py": "d1de918205d79de9714888126b89f659a9ecee2be584345b6e18ffe183d411ce",
+    "src/checkpoints.py": "94f38110a17438677ac8c53e4f01982946c7cf52a775b0860a3c16ba9ca150e1",
+    "src/common.py": "d6654c07eacb7f8142ad6adb3ff829bc6f22bdaa76329d803c3ce29eabb1e116",
+    "src/data.py": "855b8465a67bde2e0ae5f17335c6f56aa106621e80b0cd123a58908fdcaaec85",
+    "src/evaluation.py": "2a40c89cc8b0d3913fc71e3639760ec6e6c28e808c6084fa48e299eb45b241fc",
+    "src/models.py": "468b8c9b2a9a8c26297b9c8db87b855d9adb4fe42115718850f63239915c5774",
+    "src/paired.py": "d61201008303d1462a4ace88e89ae0dc5d320ec1d408f2563b8cbd56568f69dd",
+    "src/protocol.py": "b81a7c46f045f7a3c199a48b084406874b0004e7f55578ff8defd0907e351fbc",
+    "src/replay.py": "b48562e2baef7241c472385fc662f7dae6ea27478e14cf07a22d10ad4c1bb8de",
+    "src/train.py": "48d8d32d0be8d00d2d690c03c57a8d3489428e1759c6feb6dfed9416404a0907",
+    "third_party/__init__.py": "6c28bf71e6f4eebcef4183f010161a85ebd5e7c7faf89c717e4a24e2120b83b7",
+    "third_party/loralib/__init__.py": "df9ca7e519d0bbe03679eac45ed00d9b99d0434d106dcdd2b600765b99192027",
+    "third_party/loralib/layers.py": "ea9fa6bd0930dfbf5af08440f6c71aeab3408cf07d3cca7620c86c45ea730797",
+    "third_party/loralib/utils.py": "9cd157527f79d48cf6f5feb7eb87509696e5f3cbb38862a633239e464eacaa71",
+    "third_party/loralib_source.json": "7b0671d7657c4f5e6459e45d385dbd921db84e1d887fabfa8c1b0638c5d5bae4",
+    "configs/sst2_full.json": "99ffac3cd5dc138fb6037cbbac485ee21e1cb018b8e4f22be86e06126a679e2a"
+  },
+  "original_evidence_archive_sha256": "804f4f24e549eff8af353dbf325615d3057c289396c5d4bfb1f92f0e81d9b49b",
+  "original_evidence_archive_bytes": 99291036,
+  "training_selection_sha256": "328d1c1c337a12a8fe512127c315df82185554a343be2e020f0f6cfb8c20944e",
+  "validation_selection_sha256": "f051075190a0cb9285507aba0bf4640c822ef0deafa5d1eef0fe895e1f9da172",
+  "environments": {
+    "initial": {
+      "python_version": "3.10.16",
+      "packages": {
+        "torch": "2.7.1+cu126",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0"
+      },
+      "torch_cuda_build": "12.6",
+      "gpu_test": {
+        "matrix_and_backward_passed": true,
+        "device_name": "NVIDIA GeForce RTX 4090",
+        "memory_gib": 23.64288330078125,
+        "compute_capability": [
+          8,
+          9
+        ]
+      },
+      "pip_check_passed": true
+    },
+    "final": {
+      "python_version": "3.10.16",
+      "packages": {
+        "torch": "2.7.1+cu126",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "1.26.4",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0"
+      },
+      "torch_cuda_build": "12.6",
+      "gpu_test": {
+        "matrix_and_backward_passed": true,
+        "device_name": "NVIDIA GeForce RTX 4090",
+        "memory_gib": 23.64288330078125,
+        "compute_capability": [
+          8,
+          9
+        ]
+      },
+      "pip_check_passed": true
+    }
+  },
+  "runs": {
+    "clean_ft_seed42": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-11-29T03:03:52.844912+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    },
+    "clean_lora_seed42": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-11-29T05:05:20.434699+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    },
+    "clean_ft_seed43": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-12-04T16:41:02.033395+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    },
+    "clean_lora_seed43": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-12-04T19:57:21.440687+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    },
+    "clean_ft_seed44": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-12-05T01:10:22.710876+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    },
+    "clean_lora_seed44": {
+      "executor": "Codex",
+      "student_independent_work": false,
+      "recorded_at_utc": "2026-12-05T09:49:24.919376+00:00",
+      "platform": "Linux-5.19.0-50-generic-x86_64-with-glibc2.35"
+    }
+  }
+}

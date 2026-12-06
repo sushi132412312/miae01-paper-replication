@@ -73,7 +73,7 @@ def for_comparison(value):
     return round(value, 12) if isinstance(value, float) else value
 
 
-def audit_evidence(root):
+def audit_evidence(root, long_root=None):
     protocol = read_json(root / "plan.json")["protocol"]
     base = protocol["base_config"]
     seeds = protocol["seeds"]
@@ -109,18 +109,39 @@ def audit_evidence(root):
     }
     if for_comparison(recorded) != for_comparison(recomputed):
         raise ValueError("逐轮复算与发布的统计结果不一致")
+
+    if long_root is not None:
+        long_config = read_json(long_root / "config.json")
+        if long_config != {**base, "epochs": 12}:
+            raise ValueError("12 轮训练配置与全量 3 轮计划不匹配")
+        train_digest = stages["full"]["train_manifest_metadata"]["selection_sha256"]
+        extended = summarize_stage(long_root, long_config, train_digest, validation, seeds)
+        recomputed.update({
+            "long_epochs": long_config["epochs"],
+            "long": extended,
+            "long_minus_full": changes_between(summaries["full"], extended, seeds),
+        })
+        long_recorded = read_json(long_root / "accepted_results.json")
+        if for_comparison(long_recorded) != for_comparison(recomputed):
+            raise ValueError("12 轮逐轮复算与发布的统计结果不一致")
     return recomputed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
-    results = audit_evidence(parser.parse_args().evidence)
-    for stage in ("control", "full"):
+    parser.add_argument("--long-evidence", type=Path, help="已发布的全量 12 轮证据目录")
+    args = parser.parse_args()
+    results = audit_evidence(args.evidence, args.long_evidence)
+    epochs_by_stage = {"control": results["base_epochs"], "full": results["base_epochs"]}
+    if "long" in results:
+        epochs_by_stage["long"] = results["long_epochs"]
+    for stage in epochs_by_stage:
         for method, summary in results[stage]["methods"].items():
             print(f"{stage} {method} {summary['mean_percent']:.2f}% ± {summary['sample_sd_pp']:.2f} pp")
-    n = sum(len(results[stage]["runs"]) for stage in ("control", "full"))
-    print(f"已复算 {n} 次运行及 {n * results['base_epochs']} 份逐轮预测，核对历史权重回读记录")
+    runs = sum(len(results[stage]["runs"]) for stage in epochs_by_stage)
+    predictions = sum(len(results[stage]["runs"]) * epochs for stage, epochs in epochs_by_stage.items())
+    print(f"已复算 {runs} 次运行及 {predictions} 份逐轮预测，核对历史权重回读记录")
 
 
 if __name__ == "__main__":

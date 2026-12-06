@@ -2,7 +2,22 @@
 
 课程：MIAE01。小组成员：郑子俊2260032070、黄翊轩2260032761、林树辉2260031586。
 
-## 当前阶段
+本组复现 LoRA 论文 Table 2 中 RoBERTa-base 在 SST-2 上的准确率和可训练参数对照，并通过固定翻转训练标签检验两种微调方法对标签噪声的敏感度。
+
+## 最终结果
+
+主实验使用 67,349 条训练样本和 872 条验证样本，三组配对种子各训练 12 轮。表中的准确率是各次最佳轮的均值 ± 样本标准差，标准差单位为百分点。[逐轮预测、最佳权重回读与论文对照](records/week05/20261206/README.md)
+
+| 方法 | 验证准确率 | 可训练参数 |
+| --- | ---: | ---: |
+| 全量微调（FT） | 93.88% ± 0.26 | 124,647,170 |
+| Query/Value LoRA | 94.46% ± 0.35 | 887,042 |
+
+LoRA 的配对平均差为 +0.57 个百分点，按两种方法均计入分类头的口径，可训练参数减少 99.29%。综合准确率差异和训练设置差异，本组判定为部分复现。[三种子统计与局限](records/week05/20261206/README.md)
+
+在标签噪声扩展中，同一份 512 条训练子集固定翻转 51 条训练标签。FT 和 LoRA 的验证准确率分别平均下降 2.52 和 2.26 个百分点。[扩展结果与验收图](docs/week04/实验收尾_中文.md)
+
+## 阶段记录
 
 2026-11-29 已验收 RTX 4090 的全量 SST-2 训练规模对照。在全部 67,349 条训练样本和 872 条验证样本上各训练 3 轮，三个种子的平均验证准确率为 FT **93.85% ± 0.24**、LoRA **93.73% ± 0.35**，± 后为样本标准差，单位是百分点。包含 512 条同卡基线在内的 12 次运行均有逐轮预测、最佳权重回读和可复算记录。[第四周全量结果和三人核对材料](records/week04/20261129/README.md)
 
@@ -28,24 +43,60 @@
 
 参考版本：c4593f060e6a368d7bb5af5273b8e42810cdef90。第一周检查SST-2脚本、任务主程序、RoBERTa模型接入和LoRA线性层；第二周引入未改动的官方loralib，保留MIT许可证与[来源校验](third_party/loralib_source.json)，另写现代Transformers训练入口，未沿用上游旧版NLU训练栈。
 
-选择复现论文 Table 2 中的 RoBERTa-base／SST-2，并按附录 Table 9 对照训练设置。课程允许声明后的缩小规模，要求至少三个种子、一项扩展、英文最终报告、展示和持续 Git 周更。正式实跑使用 [项目训练提交 7fcffbb6](https://github.com/sushi132412312/miae01-paper-replication/tree/7fcffbb6aa7170a93692abf8a40417ee56f56722)。包括训练、数据、模型与评估的源文件校验值见 [部署清单](records/week03/seed42_20261122/deployment_manifest.json)，固定模型和数据 revision 见各次 `config.json`。
+项目保留上游的三个 `loralib` 源文件及 MIT 许可证，文件范围与校验值见[第三方来源与许可证](third_party/NOTICE.md)。本组的新实现位于 [src](src/)、[tools](tools/)、[configs](configs/) 和 [tests](tests/)。V100 扩展的训练数据、模型和评估源码见[部署清单](records/week03/seed42_20261122/deployment_manifest.json)，全量 12 轮阶段的源码和环境见[来源记录](records/week05/20261206/provenance.json)。
 
 ## 复算和复跑
 
-用标准库复算 RTX 4090 的同卡训练规模对照。在匹配 CUDA 12.6 的 RTX 4090 复跑时，沿用下方的依赖安装步骤，使用 Python 3.10.16。实测同卡基线及全量 3 轮共约 3 小时。[全量配置、硬件和命令](docs/全量SST2实验_中文.md)
+### 复算已发布的预测
+
+在仓库根目录使用 Python 3.10 或更新版本。第一条命令核对 RTX 4090 的三个阶段共 18 次运行和 108 份逐轮预测。第二条命令另行复算 V100 上的 12 次标签噪声对照并写出 JSON。
 
 ~~~bash
-python -m tools.verify_full_sst2_evidence --evidence records/week04/20261129
-python -m tools.run_full_sst2 --output local_runs/sst2_full --cache-dir cache --hours 4
-~~~
-
-先在仓库根目录用 Python 3.10 或更新版本复算 12 次真实运行。汇总报告和制图数据位于 [records/week04/20261128](records/week04/20261128)。
-
-~~~bash
+python -m tools.verify_full_sst2_evidence --evidence records/week04/20261129 --long-evidence records/week05/20261206
 python tools/audit_v100_results.py --output local_runs/verified_v100.json
 ~~~
 
-要从模型重新训练，使用匹配 CUDA 12.6 的 NVIDIA GPU 和 Linux conda 环境。实跑依赖详见 [环境记录](records/week03/seed42_20261122/environment_gpu.json)。执行以下命令安装、预检并运行完整矩阵：
+### 在新 Linux conda 环境复跑 12 轮主实验
+
+在仓库根目录使用支持 CUDA 12.6 的 NVIDIA GPU 主机。原始实跑使用 RTX 4090 和 Python 3.10.16，核心依赖版本见[实跑环境](records/week05/20261206/provenance.json)。首次运行会下载配置锁定版本的 RoBERTa-base 与 SST-2。
+
+~~~bash
+conda create -n miae01-sst2 python=3.10.16 pip -y
+conda activate miae01-sst2
+python -m pip install --index-url https://download.pytorch.org/whl/cu126 'torch==2.7.1+cu126'
+python -m pip install -r records/week03/seed42_20261122/requirements.v100.local.lock.txt
+python -m pip check
+python -c 'import torch; print(torch.cuda.get_device_name(0))'
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export HF_HUB_DISABLE_XET=1
+
+config=records/week05/20261206/config.json
+output=local_runs/sst2_full_12
+cache=cache
+for seed in 42 43 44; do
+  for method in ft lora; do
+    run="$output/clean_${method}_seed${seed}"
+    python -m src.train --config "$config" --train-seed "$seed" --method "$method" \
+      --device cuda --cache-dir "$cache" --output "$run" || exit 1
+    python -m src.replay --run "$run" --output "$run/replay.json" \
+      --cache-dir "$cache" || exit 1
+  done
+done
+python -m src.paired --runs "$output"/clean_* --seeds 42 43 44 \
+  --output "$output/paired_summary.json"
+~~~
+
+每次训练使用新的运行目录。输出包括逐轮预测、最佳轮次、训练步次、参数核对和权重，回读后生成 `replay.json`，六次运行合并为 `paired_summary.json`。原 RTX 4090 的单次训练记录约 1.8–3.7 小时，串行六次合计约 16 小时，另计首次下载和权重回读。数据缓存写入 `cache`，权重写入各自的运行目录。
+
+### 复跑 3 轮对照和标签噪声扩展
+
+全量 3 轮与同卡 512 样本对照可在上面的 GPU 环境运行，记录耗时约 3 小时。[运行方式和训练规模](docs/全量SST2实验_中文.md)
+
+~~~bash
+python -m tools.run_full_sst2 --output local_runs/sst2_full --cache-dir cache --hours 4
+~~~
+
+以下为标签噪声扩展的 V100 环境与命令，跑完原始标签和翻转 51 条标签的两个条件。配置和逐轮验收详见[实验收尾记录](docs/week04/实验收尾_中文.md)。
 
 ~~~bash
 conda create -n miae01-v100 python=3.10.12 pip -y
@@ -89,8 +140,10 @@ python tools/week01_readonly_audit.py --repo "官方源码所在目录" --part s
 
 可用--output指定保存位置。相对源码路径、SHA256和生成者保存在记录中；机器记录只是证据的一部分，个人还应说明看过什么、如何核对、发现和修改了什么。
 
-## 后续执行
+## 成员提交记录
 
-使用已验收的实验表、图和原始证据撰写英文报告、整理展示材料并互审。按 [第四周分工](docs/week04/实验收尾_中文.md) 完成最终检查后发布 v1.0。
+- 郑子俊（2260032070）提交全量 SST-2 实验与三种子证据。[全量对照提交](https://github.com/sushi132412312/miae01-paper-replication/commit/d235e6698e08a43ff8c7e84217938275984e5216)
+- 黄翊轩（2260032761）提交 LoRA 参数、训练源码和最佳权重的复核。[独立复核提交](https://github.com/sushi132412312/miae01-paper-replication/commit/6eff3cad02cc5482806a91bbb18cb488b72360fe)
+- 林树辉（2260031586）提交逐轮准确率、三种子配对均值与样本标准差的独立复算。[统计复核提交](https://github.com/sushi132412312/miae01-paper-replication/commit/0c813c019d4d6652cc9f8f2ed1db49f227bd1ceb)
 
-每条Git提交信息包含实际提交者学号和全名；三位成员分别使用本人账号。现有LICENSE保留；如后续引入上游源码，保留相应原版权和许可证。
+按课程周检要求，各成员使用本人账号提交，并在提交信息中写明本人的学号和全名。上游版权和许可证见[第三方来源](third_party/NOTICE.md)。

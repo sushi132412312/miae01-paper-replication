@@ -1,0 +1,11 @@
+# Pinned core dependencies for a fresh Google Colab GPU runtime.
+# Keeps Colab's preinstalled CUDA-enabled PyTorch intact while pinning the Hugging Face and data stack.
+# For exact torch==2.7.1+cu126 parity in a fresh Linux conda environment, use requirements.gpu.lock.txt instead.
+transformers==4.57.3
+datasets==4.4.1
+huggingface_hub==0.36.2
+tokenizers==0.22.2
+safetensors==0.8.0
+numpy==1.26.4
+pyarrow==25.0.1
+pandas==2.3.3

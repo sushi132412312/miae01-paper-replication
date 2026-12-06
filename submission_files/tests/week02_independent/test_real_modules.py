@@ -27,7 +27,8 @@ from tools import mac_audit_support as support
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKET = Path(os.environ.get("WEEK02_HANDOFF_DIR", ROOT.parent / "handoff_utf8/第2周任务_20261115"))
-OFFICIAL = Path(os.environ.get("WEEK02_OFFICIAL_DIR", "/Users/xuan/Documents/LoRA-official"))
+_OFFICIAL_ENV = os.environ.get("WEEK02_OFFICIAL_DIR")
+OFFICIAL = Path(_OFFICIAL_ENV) if _OFFICIAL_ENV else None
 spec = importlib.util.spec_from_file_location("existing_evaluation_review", ROOT / "records/week02/recount_verification/verify_evaluation.py")
 evaluation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evaluation)
@@ -420,6 +421,8 @@ class ExistingToolCLIRealTests(unittest.TestCase):
         self.assertFalse(record["historical_prediction_recount"]["passed"])
 
     def test_week01_audit_on_actual_official_sources(self):
+        if OFFICIAL is None or not OFFICIAL.exists():
+            self.skipTest("Set WEEK02_OFFICIAL_DIR to a local microsoft/LoRA checkout to run this archived Week 2 check.")
         for part in ("data", "lora", "statistics"):
             with self.subTest(part=part):
                 output = self.directory / (part + ".json")

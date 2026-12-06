@@ -1,5 +1,9 @@
-# CPU 检查环境先按 README 安装 CPU 版 torch；云端需选择适配 CUDA 的同版本构建。
-torch==2.9.1
+# Minimal direct dependencies matching the formal GPU experiments (RTX 4090 / Tesla V100).
+# For reproducible installation in a fresh environment, prefer:
+#   - Linux CUDA 12.6 conda: pip install -r requirements.gpu.lock.txt
+#   - Google Colab GPU:      pip install -r requirements.colab.txt
+#   - Local CPU unit tests:  pip install -r requirements.cpu.lock.txt
+torch==2.7.1
 transformers==4.57.3
 datasets==4.4.1
-numpy==2.2.6
+numpy==1.26.4

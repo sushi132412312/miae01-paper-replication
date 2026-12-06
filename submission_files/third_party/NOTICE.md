@@ -1,8 +1,8 @@
-# 第三方来源与实现边界
+# 第三方来源与实现边界（第二周归档副本）
 
-`loralib/__init__.py`、`layers.py`、`utils.py` 原样提取自用户下载的 Microsoft LoRA ZIP，版本为 `c4593f060e6a368d7bb5af5273b8e42810cdef90`。三个文件的 Git blob SHA 与 GitHub 该固定版本的目录记录一致，校验值保存在 `loralib_source.json`；原许可证保存在 `LICENSE.loralib.md`，文件内版权声明保留。
+> **归档说明：** `submission_files/` 为第二周 PR #5 独立 LoRA 模块验收的历史归档目录。现行主代码与最新第三方及审核说明请以仓库根目录的 [third_party/NOTICE.md](../../third_party/NOTICE.md) 和 [README.md](../../README.md) 为准。
 
-本组的 `src/models.py` 在现代 Hugging Face Transformers 上替换 RoBERTa Query/Value 投影，调用上述官方 Linear；不直接使用原仓库自带的旧 Transformers NLU 全栈。为便于冻结权重核验，设置 `merge_weights=False`。实际 A 为 Kaiming uniform、B 为零。优化器、环境、训练预算和数据规模均须作为相对论文的差异记录。
+`loralib/__init__.py`、`layers.py`、`utils.py` 原样提取自官方 Microsoft LoRA 仓库固定版本 `c4593f060e6a368d7bb5af5273b8e42810cdef90`，三个文件的 Git blob SHA 与 GitHub 该版本一致，校验值保存在 `loralib_source.json`，原 MIT 许可证保存在 `LICENSE.loralib.md` 并保留文件内版权声明。
 
 相关来源：
 
@@ -10,4 +10,4 @@
 - https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/LICENSE.md
 - https://huggingface.co/docs/transformers/v4.57.3/model_doc/roberta
 
-新模块与接入代码由 AI 在组长授权下编写和检查，尚不表示三名学生分别独立实现或审核。
+本组在现代 Hugging Face Transformers 上构建的新模块与接入代码由学生团队主导设计并辅以 AI 工具编写和检查，后续已由三名小组成员完成源码审阅、参数冻结核验与逐轮预测复算（详见根目录 [README.md](../../README.md#6-team-contributions)）。

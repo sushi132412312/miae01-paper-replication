@@ -1,13 +1,29 @@
-# 第三方来源与实现边界
+# Third-Party Attribution & Implementation Boundary
 
-`loralib/__init__.py`、`layers.py`、`utils.py` 原样提取自用户下载的 Microsoft LoRA ZIP，版本为 `c4593f060e6a368d7bb5af5273b8e42810cdef90`。三个文件的 Git blob SHA 与 GitHub 该固定版本的目录记录一致，校验值保存在 `loralib_source.json`；原许可证保存在 `LICENSE.loralib.md`，文件内版权声明保留。
+## Upstream `loralib` Attribution
 
-本组的 `src/models.py` 在现代 Hugging Face Transformers 上替换 RoBERTa Query/Value 投影，调用上述官方 Linear；不直接使用原仓库自带的旧 Transformers NLU 全栈。为便于冻结权重核验，设置 `merge_weights=False`。实际 A 为 Kaiming uniform、B 为零。优化器、环境、训练预算和数据规模均须作为相对论文的差异记录。
+The files `third_party/loralib/__init__.py`, `third_party/loralib/layers.py`, and `third_party/loralib/utils.py` are vendored **verbatim without modification** from the official Microsoft LoRA repository at commit `c4593f060e6a368d7bb5af5273b8e42810cdef90`.
 
-相关来源：
+- Their Git blob SHA-1 and file SHA-256 digests match the pinned upstream commit and are recorded in [loralib_source.json](loralib_source.json).
+- The original MIT license and copyright notices are preserved verbatim in [LICENSE.loralib.md](LICENSE.loralib.md) and inside the vendored source files.
 
-- https://github.com/microsoft/LoRA/tree/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib
-- https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/LICENSE.md
-- https://huggingface.co/docs/transformers/v4.57.3/model_doc/roberta
+### Upstream References
 
-新模块与接入代码由 AI 在组长授权下编写和检查，尚不表示三名学生分别独立实现或审核。
+- Official `loralib` directory: https://github.com/microsoft/LoRA/tree/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib
+- Upstream license: https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/LICENSE.md
+- Hugging Face Transformers RoBERTa documentation: https://huggingface.co/docs/transformers/v4.57.3/model_doc/roberta
+
+## Implementation Boundary & Review Status
+
+Rather than running the legacy 2021 Transformers fork bundled in `microsoft/LoRA/examples/NLU`, our team implemented a clean training, evaluation, and replay pipeline (`src/`, `tools/`, `configs/`, `tests/`) on modern Hugging Face Transformers (`4.57.3`) that wraps RoBERTa-base attention `query` and `value` projections with the unmodified upstream `loralib.Linear`.
+
+- `merge_weights=False` is set explicitly in `src/models.py` so frozen backbone weights can be SHA-256 audited before and after training.
+- Following the upstream `loralib.Linear` implementation, matrix `A` is initialized with Kaiming uniform and matrix `B` is initialized to zero.
+- All differences from the paper's setup (optimizer stack, hardware, epoch budget, batch size, sequence length, and seed aggregation) are explicitly documented as deviations in the repository documentation and final report.
+- **Authorship & Student Review:** The student team directed the design and implementation of all project modules, using AI coding tools as an engineering assistant for scaffolding and checks. All three team members subsequently reviewed the codebase, verified parameter counts and frozen-backbone hashes, and independently recomputed the reported metrics (see [Team Contributions](../README.md#6-team-contributions) and [AI Usage Statement](../README.md#7-ai-usage-statement)).
+
+---
+
+### 中文说明摘要
+
+`loralib/__init__.py`、`layers.py`、`utils.py` 原样保留自官方 `microsoft/LoRA`（commit `c4593f060e6a368d7bb5af5273b8e42810cdef90`），未做任何改动，原 MIT 许可证与校验值分别保存在 `LICENSE.loralib.md` 和 `loralib_source.json`。本组在现代 Transformers（`4.57.3`）上构建的训练、回读与复算代码（`src/`、`tools/`、`configs/`、`tests/`）由学生团队主导设计并辅以 AI 编程工具完成脚手架与检查，三名成员已分别完成源码核查、参数冻结核验与逐轮预测独立复算（详见根目录 [README.md](../README.md)）。

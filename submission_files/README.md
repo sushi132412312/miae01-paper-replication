@@ -1,3 +1,15 @@
+# Archived Week 2 Materials（第二周历史归档材料）
+
+> **ARCHIVED – Historical Week 2 materials.**
+> This directory contains historical materials from the Week 2 standalone LoRA module verification (PR #5) and is retained solely as historical evidence.
+>
+> **It is NOT the final project submission or the current training implementation.**
+> For the completed reproduction, full SST-2 experimental results, and final reproducibility instructions, please refer to the repository root [README.md](../README.md) and [records/](../records/) directory.
+>
+> **归档提示：** 本目录保留的是第二周独立模块验收阶段的历史文档，不代表当前已完成的全量 SST-2 正式实验与最终仓库状态。最终复现代码、正式结果与复跑说明请查看仓库根目录 [README.md](../README.md) 与 [records/](../records/)。
+
+---
+
 # LoRA论文复现：中文源码阅读与方案准备
 
 课程：MIAE01。小组成员：郑子俊2260032070、黄翊轩2260032761、林树辉2260031586。

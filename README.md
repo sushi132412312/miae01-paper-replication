@@ -4,6 +4,8 @@
 
 本组复现 LoRA 论文 Table 2 中 RoBERTa-base 在 SST-2 上的准确率和可训练参数对照，并通过固定翻转训练标签检验两种微调方法对标签噪声的敏感度。
 
+复现实验由学生小组组织，组员提交项目材料并独立复核参数和统计结果，Codex 提供实现与运行辅助。[成员提交记录](#成员提交记录) · [AI Usage Statement](#ai-usage-statement)
+
 ## 最终结果
 
 主实验使用 67,349 条训练样本和 872 条验证样本，三组配对种子各训练 12 轮。表中的准确率是各次最佳轮的均值 ± 样本标准差，标准差单位为百分点。[逐轮预测、最佳权重回读与论文对照](records/week05/20261206/README.md)
@@ -147,3 +149,7 @@ python tools/week01_readonly_audit.py --repo "官方源码所在目录" --part s
 - 林树辉（2260031586）提交逐轮准确率、三种子配对均值与样本标准差的独立复算。[统计复核提交](https://github.com/sushi132412312/miae01-paper-replication/commit/0c813c019d4d6652cc9f8f2ed1db49f227bd1ceb)
 
 按课程周检要求，各成员使用本人账号提交，并在提交信息中写明本人的学号和全名。上游版权和许可证见[第三方来源](third_party/NOTICE.md)。
+
+### AI Usage Statement
+
+The student team organized the reproduction and is responsible for the analysis and final submission. The contribution records above document the team's work on the full SST-2 comparison, checks of LoRA parameters and checkpoint records, and independent recomputation of per-epoch results and paired statistics across three seeds. Codex assisted with implementing the training workflow and preparing reproducibility materials. It also ran the six automated 12-epoch training jobs and their best-checkpoint replays under the project's configuration. [Execution provenance](records/week05/20261206/provenance.json)

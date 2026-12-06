@@ -1,4 +1,14 @@
 {
+  "collaboration": {
+    "summary": "复现实验由学生与 Codex 协作执行。",
+    "students": "组织复现实验、提交仓库材料，独立复核参数与统计结果，并对分析和课程提交负责。",
+    "codex": "辅助实现训练流程和整理复算材料，按项目配置自动执行六组 12 轮训练及最佳权重回读。",
+    "student_contribution_commits": {
+      "全量对照和证据整理": "d235e6698e08a43ff8c7e84217938275984e5216",
+      "参数与最佳权重记录复核": "6eff3cad02cc5482806a91bbb18cb488b72360fe",
+      "三种子统计与逐轮结果复算": "0c813c019d4d6652cc9f8f2ed1db49f227bd1ceb"
+    }
+  },
   "training_code_commit": "d235e6698e08a43ff8c7e84217938275984e5216",
   "executed_source_sha256": {
     "src/__init__.py": "d1de918205d79de9714888126b89f659a9ecee2be584345b6e18ffe183d411ce",
